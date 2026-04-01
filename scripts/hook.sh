@@ -22,7 +22,7 @@ if ! echo "$PROMPT" | grep -qE '^\s*/buddy-gacha(\s+.*)?$'; then
 fi
 
 # Extract subcommand
-SUBCMD=$(echo "$PROMPT" | sed -E 's/^\s*\/buddy-gacha\s*//' | sed -E 's/^\s+|\s+$//')
+SUBCMD=$(echo "$PROMPT" | sed -E 's/^[[:space:]]*\/buddy-gacha[[:space:]]*//' | sed -E 's/^[[:space:]]+//;s/[[:space:]]+$//')
 
 # Locate the script
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

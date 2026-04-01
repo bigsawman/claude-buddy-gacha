@@ -2,6 +2,8 @@
 
 <div align="center">
 
+<img src="doc/teaser.png" alt="Claude Buddy Gacha" width="600">
+
 [English](README.md) | **中文**
 
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -13,7 +15,7 @@
 
 ---
 
-Claude Code 的 `/buddy` 根据 `userId` 哈希分配宠物。物种、稀有度、属性、闪光全部确定性生成。本工具通过 `UserPromptSubmit` hook 拦截命令，直接在本地运行抽卡引擎，**不消耗任何 LLM token**。
+Claude Code 的 `/buddy` 根据 `userId` 哈希分配宠物。物种、稀有度、属性、闪光全部确定性生成。本工具通过 `UserPromptSubmit` hook 拦截命令，直接在本地运行抽卡引擎，因此 `/buddy-gacha` 抽卡本身**不消耗任何 LLM token**。
 
 ## 安装
 
@@ -25,7 +27,9 @@ curl -fsSL https://raw.githubusercontent.com/bigsawman/claude-buddy-gacha/main/i
 
 ## 使用
 
-所有命令通过 hook 即时执行，不调用 AI 模型。
+`/buddy-gacha` 命令通过 hook 即时执行，不调用 AI 模型。
+
+如果你随后运行官方 `/buddy`，Claude Code 可能会消耗少量 LLM token，用来生成宠物的名字和描述。
 
 ```
 /buddy-gacha           抽卡并立即应用
@@ -38,32 +42,14 @@ curl -fsSL https://raw.githubusercontent.com/bigsawman/claude-buddy-gacha/main/i
 ### 流程
 
 1. `/buddy-gacha` — 抽一只新宠物（立即生效）
-2. `/buddy` — 查看官方动画和 LLM 生成的名字
+2. `/buddy` — 查看官方动画，以及 LLM 生成的名字和描述
 3. 不喜欢？再 `/buddy-gacha`。想要回原来的？`/buddy-gacha restore`
 
 ### 效果
 
-```
-  Old                                          New ✓
-╭──────────────────────────────────────╮     ╭──────────────────────────────────────╮
-│                                      │     │                                      │
-│  ★ COMMON                      GHOST│     │  ★★ UNCOMMON                  PENGUIN│
-│                                      │     │                                      │
-│                .----.                │     │               .---.                  │
-│               / ·  · \               │     │               (✦>✦)                  │
-│               |      |               │     │              /(   )\                 │
-│               ~`~``~`~               │  →  │               `---´                  │
-│                                      │     │                                      │
-│  DEBUGGING   ██░░░░░░░░   16         │     │  DEBUGGING   █████████░   91         │
-│  PATIENCE    ██████░░░░   57         │     │  PATIENCE    ███░░░░░░░   27         │
-│  CHAOS       █░░░░░░░░░    8         │     │  CHAOS       ███░░░░░░░   26         │
-│  WISDOM      █░░░░░░░░░   13         │     │  WISDOM      ████░░░░░░   37         │
-│  SNARK       ████░░░░░░   39         │     │  SNARK       █░░░░░░░░░    5         │
-│                                      │     │                                      │
-╰──────────────────────────────────────╯     ╰──────────────────────────────────────╯
-
-✓ Applied! Run /buddy to meet your new companion.
-```
+<div align="center">
+<img src="doc/demo.gif" alt="buddy-gacha 演示" width="600">
+</div>
 
 ## 原理
 

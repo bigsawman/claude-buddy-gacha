@@ -2,6 +2,8 @@
 
 <div align="center">
 
+<img src="doc/teaser.png" alt="Claude Buddy Gacha" width="600">
+
 **English** | [中文](README_zh.md)
 
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -13,7 +15,7 @@
 
 ---
 
-Claude Code's `/buddy` assigns a companion pet based on your `userId` hash. Species, rarity, stats, and shiny status are all deterministic. This tool lets you re-roll with a single command — handled entirely by a `UserPromptSubmit` hook, **zero LLM tokens used**.
+Claude Code's `/buddy` assigns a companion pet based on your `userId` hash. Species, rarity, stats, and shiny status are all deterministic. This tool lets you re-roll with a single command — handled entirely by a `UserPromptSubmit` hook, so the `/buddy-gacha` roll itself uses **zero LLM tokens**.
 
 ## Install
 
@@ -25,7 +27,9 @@ Restart Claude Code after installation.
 
 ## Usage
 
-All commands run instantly via hook — no AI model is invoked.
+`/buddy-gacha` commands run instantly via hook with no AI model invoked.
+
+If you run the official `/buddy` afterward, Claude Code may use a small amount of LLM tokens to generate the companion's name and description.
 
 ```
 /buddy-gacha           Roll & apply a new companion
@@ -38,32 +42,14 @@ All commands run instantly via hook — no AI model is invoked.
 ### Workflow
 
 1. `/buddy-gacha` — roll a new companion (applied immediately)
-2. `/buddy` — see the official animation & LLM-generated name
+2. `/buddy` — see the official animation, plus the LLM-generated name and description
 3. Don't like it? `/buddy-gacha` again. Want the old one back? `/buddy-gacha restore`
 
 ### Demo
 
-```
-  Old                                          New ✓
-╭──────────────────────────────────────╮     ╭──────────────────────────────────────╮
-│                                      │     │                                      │
-│  ★ COMMON                      GHOST│     │  ★★ UNCOMMON                  PENGUIN│
-│                                      │     │                                      │
-│                .----.                │     │               .---.                  │
-│               / ·  · \               │     │               (✦>✦)                  │
-│               |      |               │     │              /(   )\                 │
-│               ~`~``~`~               │  →  │               `---´                  │
-│                                      │     │                                      │
-│  DEBUGGING   ██░░░░░░░░   16         │     │  DEBUGGING   █████████░   91         │
-│  PATIENCE    ██████░░░░   57         │     │  PATIENCE    ███░░░░░░░   27         │
-│  CHAOS       █░░░░░░░░░    8         │     │  CHAOS       ███░░░░░░░   26         │
-│  WISDOM      █░░░░░░░░░   13         │     │  WISDOM      ████░░░░░░   37         │
-│  SNARK       ████░░░░░░   39         │     │  SNARK       █░░░░░░░░░    5         │
-│                                      │     │                                      │
-╰──────────────────────────────────────╯     ╰──────────────────────────────────────╯
-
-✓ Applied! Run /buddy to meet your new companion.
-```
+<div align="center">
+<img src="doc/demo.gif" alt="buddy-gacha demo" width="600">
+</div>
 
 ## How It Works
 
